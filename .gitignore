@@ -1,0 +1,26 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Compiled shared libraries & transient C++ test builds
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.exp
+*.lib
+*/artifacts/test_cpp_tmp/
+*/artifacts/cpp_dispatch_build/*.dll
+*/artifacts/cpp_dispatch_build/*.so
+*/artifacts/cpp_dispatch_build/*.dylib
+
+# Environments & OS files
+.venv/
+venv/
+.DS_Store
+Thumbs.db

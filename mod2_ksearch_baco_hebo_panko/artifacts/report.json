@@ -1,0 +1,663 @@
+{
+  "module": "mod2_ksearch_baco_hebo_panko",
+  "papers_reproduced": [
+    "K-Search (Cao et al., arXiv:2602.19128, 2026)",
+    "BaCO (Hellsten et al., ASPLOS 2023)",
+    "HEBO (Cowen-Rivers et al., JAIR 2022)",
+    "ROLLER (Zhu et al., OSDI 2022) & Welder (Shi et al., OSDI 2023)",
+    "LLM-SR Bilevel Decomposition (Shojaee et al., ICLR 2025)"
+  ],
+  "runtime_environment": {
+    "device": "cpu (zero GPU VRAM interference)",
+    "wall_clock_seconds": 138.631
+  },
+  "experiment_1_space_reparameterization": {
+    "bf16_in_hif8_out": {
+      "exact_1d_divisibility_valid_rate": 0.41,
+      "exact_bf16_3d_divisibility_fail_rate": 0.931079,
+      "exact_workload_3d_divisibility_fail_rate": 0.931079,
+      "mc_independent_divisibility_fail_rate": 0.9291,
+      "mc_independent_total_static_fail_rate": 0.946,
+      "mc_l1_mults_divisibility_fail_rate": 0.0,
+      "mc_l1_mults_coarse_capacity_fail_rate": 0.5117,
+      "gated_l1_mults_static_fail_rate": 0.0,
+      "n_mc_samples": 10000,
+      "gated_pool_size": 512
+    },
+    "hif8_in_hif8_out": {
+      "exact_1d_divisibility_valid_rate": 0.41,
+      "exact_bf16_3d_divisibility_fail_rate": 0.931079,
+      "exact_workload_3d_divisibility_fail_rate": 0.954613,
+      "mc_independent_divisibility_fail_rate": 0.9282,
+      "mc_independent_total_static_fail_rate": 0.9585,
+      "mc_l1_mults_divisibility_fail_rate": 0.0,
+      "mc_l1_mults_coarse_capacity_fail_rate": 0.4289,
+      "gated_l1_mults_static_fail_rate": 0.0,
+      "n_mc_samples": 10000,
+      "gated_pool_size": 512
+    },
+    "roller_welder_950pr": {
+      "num_seeds_returned": 12,
+      "median_enum_ms": 2.398000002358458,
+      "max_enum_ms": 2.5643999979365617,
+      "under_15ms_sla": true,
+      "full_physics_valid_rate": 1.0,
+      "best_zero_shot_seed_hap": 0.9771314200647657,
+      "top_seed_route": "950_PingPong_Preload_Direct"
+    },
+    "roller_welder_910b2": {
+      "num_seeds_returned": 8,
+      "enum_ms": 1.3717000001634005,
+      "full_physics_valid_rate": 1.0,
+      "top_seed_route": "L2_Rotating_Workspace"
+    }
+  },
+  "experiment_2_ascend950pr_panko_ablation": {
+    "random_valid": {
+      "n_seeds": 20,
+      "budget": 80,
+      "t_hw_us": 59.6523,
+      "baseline_us": 187.9048,
+      "mean_best_latency_us": 70.19178107614628,
+      "std_best_latency_us": 5.542039417002891,
+      "median_best_latency_us": 67.7557496540095,
+      "mean_hap_score": 0.9254733966631671,
+      "std_hap_score": 0.035335301340794704,
+      "mean_each_operator_score": 96.27366983315835,
+      "mean_cliff_surrogate_rmse_us": 53.23336805364155,
+      "median_cliff_surrogate_rmse_us": 48.101963420238285,
+      "mean_cliff_surrogate_log_rmse": 0.3861951344589939,
+      "mean_valid_trial_rate": 0.600625,
+      "mean_roller_welder_ms": 0.0,
+      "seed0_manifest": {
+        "schema": "pypto_panko_v2_manifest",
+        "soc_version": "Ascend950PR",
+        "t_hw_us": 59.6523,
+        "optimized_us": 65.8703,
+        "baseline_us": 187.9048,
+        "hap_score": 0.95376,
+        "each_operator_score": 97.688,
+        "roofline_saturation_ratio": 0.9056,
+        "hw_limit_reached": true,
+        "best_panko_knobs": {
+          "mL0": 128,
+          "kL0": 128,
+          "nL0": 192,
+          "mL1": 256,
+          "kL1": 128,
+          "nL1": 384,
+          "vec_m": 64,
+          "vec_n": 192,
+          "buffer_num": 2,
+          "cube_nbuffer_setting": 2,
+          "cube_l1_reuse_setting": 4,
+          "device_sched_mode": 1,
+          "stitch_function_max_num": 32,
+          "unroll_factor": 4,
+          "pad_32b_banks": 1,
+          "O_ROUTE": "950_PingPong_Preload_Direct"
+        },
+        "torchair_npugraph_ex_options": {
+          "force_eager": false,
+          "inplace_pass": true,
+          "pattern_fusion_pass": true,
+          "reuse_graph_pool_in_same_fx": true,
+          "capture_limit": 64
+        },
+        "world_model": {
+          "schema": "ksearch_world_model_v2",
+          "step_counter": 0,
+          "stagnation_K": 7,
+          "infeasible_K": 16,
+          "best_node_id": null,
+          "best_utility": null,
+          "status_counts": {
+            "OPEN": 3,
+            "VERIFIED": 0,
+            "PRUNED_INFEASIBLE": 0,
+            "HELD": 1
+          },
+          "nodes": {
+            "H0_GM_Roundtrip": {
+              "node_id": "H0_GM_Roundtrip",
+              "parent_id": null,
+              "name": "GM Workspace Epilogue Roundtrip",
+              "intent": "Baseline AIC->GM->AIV split execution; universally legal, HBM-heavy.",
+              "status": "OPEN",
+              "belief_v": 0.5,
+              "uncertainty": 0.18,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": [
+                "H1_L2_Rotating_Workspace"
+              ]
+            },
+            "H1_L2_Rotating_Workspace": {
+              "node_id": "H1_L2_Rotating_Workspace",
+              "parent_id": "H0_GM_Roundtrip",
+              "name": "CATLASS Rotating L2 Workspace",
+              "intent": "Bound epilogue workspace to mL1*nL1*N_AIC*stages in L2 cache (96% hit).",
+              "status": "OPEN",
+              "belief_v": 0.64,
+              "uncertainty": 0.22,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": [
+                "H2_950_L0C_to_UB_Direct"
+              ]
+            },
+            "H2_950_L0C_to_UB_Direct": {
+              "node_id": "H2_950_L0C_to_UB_Direct",
+              "parent_id": "H1_L2_Rotating_Workspace",
+              "name": "Ascend 950 L0C->UB Direct FixPipe Fusion",
+              "intent": "Eliminate GM/L2 epilogue traffic via DAV_3510 L0C->UB direct path.",
+              "status": "OPEN",
+              "belief_v": 0.76,
+              "uncertainty": 0.25,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": [
+                "H3_950_PingPong_Preload_Direct"
+              ]
+            },
+            "H3_950_PingPong_Preload_Direct": {
+              "node_id": "H3_950_PingPong_Preload_Direct",
+              "parent_id": "H2_950_L0C_to_UB_Direct",
+              "name": "Ascend 950 Async Ping-Pong + L1 Preload + RegSIMD",
+              "intent": "Overlap MTE2||Cube||FixPipe||AIV via double-buffered L0C->UB + Preload.",
+              "status": "HELD",
+              "belief_v": 0.86,
+              "uncertainty": 0.28,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": []
+            }
+          },
+          "num_edits": 4
+        }
+      }
+    },
+    "panko_v1_penalty_1e12": {
+      "n_seeds": 20,
+      "budget": 80,
+      "t_hw_us": 59.6523,
+      "baseline_us": 187.9048,
+      "mean_best_latency_us": 80.12247589222417,
+      "std_best_latency_us": 12.170918684340041,
+      "median_best_latency_us": 79.60296240699677,
+      "mean_hap_score": 0.8679156831727596,
+      "std_hap_score": 0.06809411949359799,
+      "mean_each_operator_score": 93.39578415863801,
+      "mean_cliff_surrogate_rmse_us": 525629996893.1136,
+      "median_cliff_surrogate_rmse_us": 457966452460.48584,
+      "mean_cliff_surrogate_log_rmse": 21.604047274451386,
+      "mean_valid_trial_rate": 0.6956249999999999,
+      "mean_roller_welder_ms": 0.0,
+      "seed0_manifest": {
+        "schema": "pypto_panko_v2_manifest",
+        "soc_version": "Ascend950PR",
+        "t_hw_us": 59.6523,
+        "optimized_us": 84.3178,
+        "baseline_us": 187.9048,
+        "hap_score": 0.838701,
+        "each_operator_score": 91.9351,
+        "roofline_saturation_ratio": 0.7075,
+        "hw_limit_reached": false,
+        "best_panko_knobs": {
+          "mL0": 128,
+          "kL0": 32,
+          "nL0": 128,
+          "mL1": 128,
+          "kL1": 96,
+          "nL1": 384,
+          "vec_m": 16,
+          "vec_n": 384,
+          "buffer_num": 1,
+          "cube_nbuffer_setting": 8,
+          "cube_l1_reuse_setting": 4,
+          "device_sched_mode": 2,
+          "stitch_function_max_num": 64,
+          "unroll_factor": 32,
+          "pad_32b_banks": 0,
+          "O_ROUTE": "950_PingPong_Preload_Direct"
+        },
+        "torchair_npugraph_ex_options": {
+          "force_eager": false,
+          "inplace_pass": true,
+          "pattern_fusion_pass": true,
+          "reuse_graph_pool_in_same_fx": true,
+          "capture_limit": 64
+        },
+        "world_model": {
+          "schema": "ksearch_world_model_v2",
+          "step_counter": 0,
+          "stagnation_K": 7,
+          "infeasible_K": 16,
+          "best_node_id": null,
+          "best_utility": null,
+          "status_counts": {
+            "OPEN": 3,
+            "VERIFIED": 0,
+            "PRUNED_INFEASIBLE": 0,
+            "HELD": 1
+          },
+          "nodes": {
+            "H0_GM_Roundtrip": {
+              "node_id": "H0_GM_Roundtrip",
+              "parent_id": null,
+              "name": "GM Workspace Epilogue Roundtrip",
+              "intent": "Baseline AIC->GM->AIV split execution; universally legal, HBM-heavy.",
+              "status": "OPEN",
+              "belief_v": 0.5,
+              "uncertainty": 0.18,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": [
+                "H1_L2_Rotating_Workspace"
+              ]
+            },
+            "H1_L2_Rotating_Workspace": {
+              "node_id": "H1_L2_Rotating_Workspace",
+              "parent_id": "H0_GM_Roundtrip",
+              "name": "CATLASS Rotating L2 Workspace",
+              "intent": "Bound epilogue workspace to mL1*nL1*N_AIC*stages in L2 cache (96% hit).",
+              "status": "OPEN",
+              "belief_v": 0.64,
+              "uncertainty": 0.22,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": [
+                "H2_950_L0C_to_UB_Direct"
+              ]
+            },
+            "H2_950_L0C_to_UB_Direct": {
+              "node_id": "H2_950_L0C_to_UB_Direct",
+              "parent_id": "H1_L2_Rotating_Workspace",
+              "name": "Ascend 950 L0C->UB Direct FixPipe Fusion",
+              "intent": "Eliminate GM/L2 epilogue traffic via DAV_3510 L0C->UB direct path.",
+              "status": "OPEN",
+              "belief_v": 0.76,
+              "uncertainty": 0.25,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": [
+                "H3_950_PingPong_Preload_Direct"
+              ]
+            },
+            "H3_950_PingPong_Preload_Direct": {
+              "node_id": "H3_950_PingPong_Preload_Direct",
+              "parent_id": "H2_950_L0C_to_UB_Direct",
+              "name": "Ascend 950 Async Ping-Pong + L1 Preload + RegSIMD",
+              "intent": "Overlap MTE2||Cube||FixPipe||AIV via double-buffered L0C->UB + Preload.",
+              "status": "HELD",
+              "belief_v": 0.86,
+              "uncertainty": 0.28,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": []
+            }
+          },
+          "num_edits": 4
+        }
+      }
+    },
+    "baco_hebo": {
+      "n_seeds": 20,
+      "budget": 80,
+      "t_hw_us": 59.6523,
+      "baseline_us": 187.9048,
+      "mean_best_latency_us": 67.61333914689517,
+      "std_best_latency_us": 3.1377910020549904,
+      "median_best_latency_us": 65.87025466141691,
+      "mean_hap_score": 0.9420324834305067,
+      "std_hap_score": 0.020740685783277514,
+      "mean_each_operator_score": 97.10162417152534,
+      "mean_cliff_surrogate_rmse_us": 147.89170689364838,
+      "median_cliff_surrogate_rmse_us": 56.85578076913232,
+      "mean_cliff_surrogate_log_rmse": 0.541178491401151,
+      "mean_valid_trial_rate": 0.5262499999999999,
+      "mean_roller_welder_ms": 0.0,
+      "seed0_manifest": {
+        "schema": "pypto_panko_v2_manifest",
+        "soc_version": "Ascend950PR",
+        "t_hw_us": 59.6523,
+        "optimized_us": 78.0877,
+        "baseline_us": 187.9048,
+        "hap_score": 0.874322,
+        "each_operator_score": 93.7161,
+        "roofline_saturation_ratio": 0.7639,
+        "hw_limit_reached": true,
+        "best_panko_knobs": {
+          "mL0": 64,
+          "kL0": 128,
+          "nL0": 256,
+          "mL1": 256,
+          "kL1": 384,
+          "nL1": 512,
+          "vec_m": 128,
+          "vec_n": 128,
+          "buffer_num": 1,
+          "cube_nbuffer_setting": 2,
+          "cube_l1_reuse_setting": 8,
+          "device_sched_mode": 0,
+          "stitch_function_max_num": 128,
+          "unroll_factor": 16,
+          "pad_32b_banks": 1,
+          "O_ROUTE": "950_PingPong_Preload_Direct"
+        },
+        "torchair_npugraph_ex_options": {
+          "force_eager": false,
+          "inplace_pass": true,
+          "pattern_fusion_pass": true,
+          "reuse_graph_pool_in_same_fx": true,
+          "capture_limit": 64
+        },
+        "world_model": {
+          "schema": "ksearch_world_model_v2",
+          "step_counter": 0,
+          "stagnation_K": 7,
+          "infeasible_K": 16,
+          "best_node_id": null,
+          "best_utility": null,
+          "status_counts": {
+            "OPEN": 3,
+            "VERIFIED": 0,
+            "PRUNED_INFEASIBLE": 0,
+            "HELD": 1
+          },
+          "nodes": {
+            "H0_GM_Roundtrip": {
+              "node_id": "H0_GM_Roundtrip",
+              "parent_id": null,
+              "name": "GM Workspace Epilogue Roundtrip",
+              "intent": "Baseline AIC->GM->AIV split execution; universally legal, HBM-heavy.",
+              "status": "OPEN",
+              "belief_v": 0.5,
+              "uncertainty": 0.18,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": [
+                "H1_L2_Rotating_Workspace"
+              ]
+            },
+            "H1_L2_Rotating_Workspace": {
+              "node_id": "H1_L2_Rotating_Workspace",
+              "parent_id": "H0_GM_Roundtrip",
+              "name": "CATLASS Rotating L2 Workspace",
+              "intent": "Bound epilogue workspace to mL1*nL1*N_AIC*stages in L2 cache (96% hit).",
+              "status": "OPEN",
+              "belief_v": 0.64,
+              "uncertainty": 0.22,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": [
+                "H2_950_L0C_to_UB_Direct"
+              ]
+            },
+            "H2_950_L0C_to_UB_Direct": {
+              "node_id": "H2_950_L0C_to_UB_Direct",
+              "parent_id": "H1_L2_Rotating_Workspace",
+              "name": "Ascend 950 L0C->UB Direct FixPipe Fusion",
+              "intent": "Eliminate GM/L2 epilogue traffic via DAV_3510 L0C->UB direct path.",
+              "status": "OPEN",
+              "belief_v": 0.76,
+              "uncertainty": 0.25,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": [
+                "H3_950_PingPong_Preload_Direct"
+              ]
+            },
+            "H3_950_PingPong_Preload_Direct": {
+              "node_id": "H3_950_PingPong_Preload_Direct",
+              "parent_id": "H2_950_L0C_to_UB_Direct",
+              "name": "Ascend 950 Async Ping-Pong + L1 Preload + RegSIMD",
+              "intent": "Overlap MTE2||Cube||FixPipe||AIV via double-buffered L0C->UB + Preload.",
+              "status": "HELD",
+              "belief_v": 0.86,
+              "uncertainty": 0.28,
+              "tried_count": 0,
+              "valid_count": 0,
+              "stagnation_count": 0,
+              "infeasible_count": 0,
+              "best_utility": null,
+              "children_ids": []
+            }
+          },
+          "num_edits": 4
+        }
+      }
+    },
+    "ksearch_roller_baco_hebo": {
+      "n_seeds": 20,
+      "budget": 80,
+      "t_hw_us": 59.6523,
+      "baseline_us": 187.9048,
+      "mean_best_latency_us": 65.8913739487639,
+      "std_best_latency_us": 0.06335786204090965,
+      "median_best_latency_us": 65.87025466141691,
+      "mean_hap_score": 0.9536103037702077,
+      "std_hap_score": 0.00044867433223642065,
+      "mean_each_operator_score": 97.68051518851038,
+      "mean_cliff_surrogate_rmse_us": 67.68411926374498,
+      "median_cliff_surrogate_rmse_us": 45.744437234376505,
+      "mean_cliff_surrogate_log_rmse": 0.3833597101542824,
+      "mean_valid_trial_rate": 0.568125,
+      "mean_roller_welder_ms": 3.464605000044685,
+      "seed0_manifest": {
+        "schema": "pypto_panko_v2_manifest",
+        "soc_version": "Ascend950PR",
+        "t_hw_us": 59.6523,
+        "optimized_us": 65.8703,
+        "baseline_us": 187.9048,
+        "hap_score": 0.95376,
+        "each_operator_score": 97.688,
+        "roofline_saturation_ratio": 0.9056,
+        "hw_limit_reached": true,
+        "best_panko_knobs": {
+          "mL0": 128,
+          "kL0": 128,
+          "nL0": 192,
+          "mL1": 256,
+          "kL1": 128,
+          "nL1": 384,
+          "vec_m": 64,
+          "vec_n": 192,
+          "buffer_num": 2,
+          "cube_nbuffer_setting": 2,
+          "cube_l1_reuse_setting": 4,
+          "device_sched_mode": 1,
+          "stitch_function_max_num": 32,
+          "unroll_factor": 4,
+          "pad_32b_banks": 1,
+          "O_ROUTE": "950_PingPong_Preload_Direct"
+        },
+        "torchair_npugraph_ex_options": {
+          "force_eager": false,
+          "inplace_pass": true,
+          "pattern_fusion_pass": true,
+          "reuse_graph_pool_in_same_fx": true,
+          "capture_limit": 64
+        },
+        "world_model": {
+          "schema": "ksearch_world_model_v2",
+          "step_counter": 80,
+          "stagnation_K": 7,
+          "infeasible_K": 16,
+          "best_node_id": "H3_950_PingPong_Preload_Direct",
+          "best_utility": 0.953759861880953,
+          "status_counts": {
+            "OPEN": 0,
+            "VERIFIED": 4,
+            "PRUNED_INFEASIBLE": 0,
+            "HELD": 0
+          },
+          "nodes": {
+            "H0_GM_Roundtrip": {
+              "node_id": "H0_GM_Roundtrip",
+              "parent_id": null,
+              "name": "GM Workspace Epilogue Roundtrip",
+              "intent": "Baseline AIC->GM->AIV split execution; universally legal, HBM-heavy.",
+              "status": "VERIFIED",
+              "belief_v": 0.613432,
+              "uncertainty": 0.02,
+              "tried_count": 12,
+              "valid_count": 8,
+              "stagnation_count": 7,
+              "infeasible_count": 4,
+              "best_utility": 0.6277871578386365,
+              "children_ids": [
+                "H1_L2_Rotating_Workspace"
+              ]
+            },
+            "H1_L2_Rotating_Workspace": {
+              "node_id": "H1_L2_Rotating_Workspace",
+              "parent_id": "H0_GM_Roundtrip",
+              "name": "CATLASS Rotating L2 Workspace",
+              "intent": "Bound epilogue workspace to mL1*nL1*N_AIC*stages in L2 cache (96% hit).",
+              "status": "VERIFIED",
+              "belief_v": 0.872437,
+              "uncertainty": 0.02,
+              "tried_count": 12,
+              "valid_count": 8,
+              "stagnation_count": 7,
+              "infeasible_count": 4,
+              "best_utility": 0.8946635588657875,
+              "children_ids": [
+                "H2_950_L0C_to_UB_Direct"
+              ]
+            },
+            "H2_950_L0C_to_UB_Direct": {
+              "node_id": "H2_950_L0C_to_UB_Direct",
+              "parent_id": "H1_L2_Rotating_Workspace",
+              "name": "Ascend 950 L0C->UB Direct FixPipe Fusion",
+              "intent": "Eliminate GM/L2 epilogue traffic via DAV_3510 L0C->UB direct path.",
+              "status": "VERIFIED",
+              "belief_v": 0.915511,
+              "uncertainty": 0.02,
+              "tried_count": 20,
+              "valid_count": 8,
+              "stagnation_count": 7,
+              "infeasible_count": 12,
+              "best_utility": 0.935802627414665,
+              "children_ids": [
+                "H3_950_PingPong_Preload_Direct"
+              ]
+            },
+            "H3_950_PingPong_Preload_Direct": {
+              "node_id": "H3_950_PingPong_Preload_Direct",
+              "parent_id": "H2_950_L0C_to_UB_Direct",
+              "name": "Ascend 950 Async Ping-Pong + L1 Preload + RegSIMD",
+              "intent": "Overlap MTE2||Cube||FixPipe||AIV via double-buffered L0C->UB + Preload.",
+              "status": "VERIFIED",
+              "belief_v": 0.936563,
+              "uncertainty": 0.02,
+              "tried_count": 36,
+              "valid_count": 19,
+              "stagnation_count": 8,
+              "infeasible_count": 17,
+              "best_utility": 0.953759861880953,
+              "children_ids": []
+            }
+          },
+          "num_edits": 54
+        }
+      }
+    },
+    "cross_gen_910b2_verification": {
+      "soc_version": "Ascend910B2",
+      "best_latency_us": 154.18474595603584,
+      "best_hap_score": 0.9451242178271817,
+      "best_route": "L2_Rotating_Workspace",
+      "h2_direct_status": "PRUNED_INFEASIBLE",
+      "h2_direct_tries_before_prune": 1,
+      "h3_pingpong_status": "PRUNED_INFEASIBLE"
+    }
+  },
+  "experiment_3_quant_v8_alpha_discovery": {
+    "unguided_single_level_random": {
+      "n_seeds": 12,
+      "budget": 48,
+      "mean_train_fwl_nw_t": 0.0,
+      "mean_train_raw_nw_t": 391.9517202964151,
+      "mean_oos_fwl_nw_t": 0.0,
+      "std_oos_fwl_nw_t": 0.0,
+      "mean_oos_fwl_ic": 0.0,
+      "mean_planted_signal_corr": 0.0,
+      "planted_skeleton_hit_rate": 0.0,
+      "mean_valid_trial_rate": 0.8732638888888888,
+      "median_oos_eprocess_wealth": 1.0,
+      "ebh_fdr005_discovery_count": 0,
+      "ebh_fdr005_discovery_rate": 0.0,
+      "seed0_top_gap_ticket": "GT_V2_S0_Sess2",
+      "seed0_selected_skill": "S1_LinearOrderImbalanceClone"
+    },
+    "unguided_flat_penalty_bo": {
+      "n_seeds": 12,
+      "budget": 48,
+      "mean_train_fwl_nw_t": 17.767454840105966,
+      "mean_train_raw_nw_t": 8.929305215329284,
+      "mean_oos_fwl_nw_t": 12.669319176564144,
+      "std_oos_fwl_nw_t": 3.904529639199185,
+      "mean_oos_fwl_ic": 0.06491122092800972,
+      "mean_planted_signal_corr": 0.571046002168346,
+      "planted_skeleton_hit_rate": 1.0,
+      "mean_valid_trial_rate": 0.9149305555555555,
+      "median_oos_eprocess_wealth": 26271633782.91467,
+      "ebh_fdr005_discovery_count": 12,
+      "ebh_fdr005_discovery_rate": 1.0,
+      "seed0_top_gap_ticket": "GT_V2_S0_Sess2",
+      "seed0_selected_skill": "S4_HighVolSmallMidClosingCancelResilience"
+    },
+    "gapticket_ksearch_baco_hebo": {
+      "n_seeds": 12,
+      "budget": 48,
+      "mean_train_fwl_nw_t": 31.17338780280332,
+      "mean_train_raw_nw_t": 13.998143216621004,
+      "mean_oos_fwl_nw_t": 23.751646142491932,
+      "std_oos_fwl_nw_t": 4.387897204192814,
+      "mean_oos_fwl_ic": 0.1103263025751055,
+      "mean_planted_signal_corr": 0.9481285144424586,
+      "planted_skeleton_hit_rate": 1.0,
+      "mean_valid_trial_rate": 0.9583333333333334,
+      "median_oos_eprocess_wealth": 586800269189652.2,
+      "ebh_fdr005_discovery_count": 12,
+      "ebh_fdr005_discovery_rate": 1.0,
+      "seed0_top_gap_ticket": "GT_V2_S0_Sess2",
+      "seed0_selected_skill": "S4_HighVolSmallMidClosingCancelResilience"
+    }
+  }
+}

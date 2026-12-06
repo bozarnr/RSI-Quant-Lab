@@ -1,0 +1,184 @@
+{
+  "module": "mod1_pace_addis_accept_gate",
+  "papers_reproduced": [
+    "PACE: Anytime-Valid Acceptance Tests for Self-Evolving Agents (Shawn, arXiv:2606.08106)",
+    "ADDIS: Adaptive Discarding Algorithm for Online FDR Control with Conservative Nulls (Tian & Ramdas, NeurIPS 2019)",
+    "Estimating Means of Bounded Random Variables by Betting (Waudby-Smith & Ramdas, JRSSB 2024)",
+    "False Discovery Rate Control with E-Values / e-BH (Wang & Ramdas, JRSSB 2022)",
+    "Online Multiple Testing with E-Values / e-LOND (Xu & Ramdas, AISTATS 2024)"
+  ],
+  "total_benchmark_runtime_sec": 75.378,
+  "experiment_1_pace_rsi_drift": {
+    "config": {
+      "n_seeds": 50,
+      "n_generations": 300,
+      "max_budget_per_gen": 160,
+      "alpha": 0.05,
+      "null_fraction": 0.9,
+      "positive_fraction": 0.1,
+      "runtime_sec": 50.406
+    },
+    "methods": {
+      "Greedy_MeanUp": {
+        "false_commit_rate_pct": 71.51,
+        "per_null_fpr_pct": 27.86,
+        "mean_false_commits": 75.24,
+        "mean_harmful_commits": 8.06,
+        "true_positive_retention_pct": 100.0,
+        "final_cumulative_true_gain_mean": 4.7058,
+        "final_cumulative_true_gain_std": 0.7821,
+        "eval_samples_saved_pct": 0.0,
+        "mean_samples_used": 48000.0,
+        "pure_null_spurious_commits_mean": 94.02,
+        "pure_null_cumulative_drift_mean": -0.4865
+      },
+      "FixedHorizon_TTest": {
+        "false_commit_rate_pct": 18.26,
+        "per_null_fpr_pct": 2.5,
+        "mean_false_commits": 6.74,
+        "mean_harmful_commits": 0.24,
+        "true_positive_retention_pct": 100.0,
+        "final_cumulative_true_gain_mean": 4.943,
+        "final_cumulative_true_gain_std": 0.7803,
+        "eval_samples_saved_pct": 0.0,
+        "mean_samples_used": 48000.0,
+        "pure_null_spurious_commits_mean": 8.22,
+        "pure_null_cumulative_drift_mean": -0.0101
+      },
+      "Peeking_TTest": {
+        "false_commit_rate_pct": 56.05,
+        "per_null_fpr_pct": 14.15,
+        "mean_false_commits": 38.2,
+        "mean_harmful_commits": 7.46,
+        "true_positive_retention_pct": 100.0,
+        "final_cumulative_true_gain_mean": 4.6448,
+        "final_cumulative_true_gain_std": 0.777,
+        "eval_samples_saved_pct": 18.13,
+        "mean_samples_used": 39298.3,
+        "pure_null_spurious_commits_mean": 46.3,
+        "pure_null_cumulative_drift_mean": -0.356
+      },
+      "PACE_Paired_ONS": {
+        "false_commit_rate_pct": 4.12,
+        "per_null_fpr_pct": 0.47,
+        "mean_false_commits": 1.26,
+        "mean_harmful_commits": 0.02,
+        "true_positive_retention_pct": 99.0,
+        "final_cumulative_true_gain_mean": 4.9028,
+        "final_cumulative_true_gain_std": 0.756,
+        "eval_samples_saved_pct": 39.23,
+        "mean_samples_used": 29168.2,
+        "pure_null_spurious_commits_mean": 1.38,
+        "pure_null_cumulative_drift_mean": -0.0027
+      }
+    }
+  },
+  "experiment_2_addis_infinite_horizon": {
+    "config": {
+      "n_seeds": 50,
+      "horizon": 10000,
+      "alpha": 0.05,
+      "conservative_null_beta31_frac": 0.94,
+      "uniform_null_frac": 0.04,
+      "true_breakthrough_frac": 0.02,
+      "addis_tau": 0.5,
+      "addis_lambda": 0.25,
+      "runtime_sec": 6.807
+    },
+    "methods": {
+      "Bonferroni_Spending": {
+        "empirical_fdr": 0.0,
+        "overall_power_pct": 1.34,
+        "early_power_1_2000_pct": 6.67,
+        "late_power_8001_10000_pct": 0.0,
+        "late_vs_early_retention_pct": 0.0,
+        "mean_effective_counter_at_10000": 10000.0,
+        "mean_late_stage_alpha_threshold": 1.04e-08
+      },
+      "LORD_PlusPlus": {
+        "empirical_fdr": 0.00164,
+        "overall_power_pct": 56.87,
+        "early_power_1_2000_pct": 51.75,
+        "late_power_8001_10000_pct": 59.47,
+        "late_vs_early_retention_pct": 114.93,
+        "mean_effective_counter_at_10000": 10000.0,
+        "mean_late_stage_alpha_threshold": 0.0005982
+      },
+      "ADDIS_Exact": {
+        "empirical_fdr": 0.00136,
+        "overall_power_pct": 92.09,
+        "early_power_1_2000_pct": 87.58,
+        "late_power_8001_10000_pct": 92.55,
+        "late_vs_early_retention_pct": 105.67,
+        "mean_effective_counter_at_10000": 1580.5,
+        "mean_late_stage_alpha_threshold": 0.0007408
+      },
+      "ADDIS_CandidateMasked": {
+        "empirical_fdr": 0.00562,
+        "overall_power_pct": 99.04,
+        "early_power_1_2000_pct": 97.41,
+        "late_power_8001_10000_pct": 99.62,
+        "late_vs_early_retention_pct": 102.27,
+        "mean_effective_counter_at_10000": 1580.5,
+        "mean_late_stage_alpha_threshold": 0.002203
+      }
+    }
+  },
+  "experiment_3_ascend_dvfs_thermal_drift": {
+    "config": {
+      "n_seeds": 20,
+      "n_commits_per_seed": 250,
+      "total_kernel_trials": 5000,
+      "max_clock_drift_pct": 6.0,
+      "baseline_latency_us": 100.0,
+      "hw_roofline_us": 40.0,
+      "runtime_sec": 15.146
+    },
+    "protocols": {
+      "Sequential_Naive_TTest": {
+        "false_commit_rate_pct": 47.74,
+        "per_null_fpr_pct": 15.49,
+        "true_speedup_retention_pct": 94.97,
+        "hardware_runs_saved_pct": 0.0,
+        "mean_true_hap_delta_of_commits": 0.01063
+      },
+      "ABBA_L2Flush_PeekingTTest": {
+        "false_commit_rate_pct": 2.37,
+        "per_null_fpr_pct": 0.45,
+        "true_speedup_retention_pct": 100.0,
+        "hardware_runs_saved_pct": 14.62,
+        "mean_true_hap_delta_of_commits": 0.02049
+      },
+      "ABBA_L2Flush_PACE": {
+        "false_commit_rate_pct": 0.0,
+        "per_null_fpr_pct": 0.0,
+        "true_speedup_retention_pct": 100.0,
+        "hardware_runs_saved_pct": 53.59,
+        "mean_true_hap_delta_of_commits": 0.02099
+      },
+      "ABBA_L2Flush_PACE_ADDIS": {
+        "false_commit_rate_pct": 0.0,
+        "per_null_fpr_pct": 0.0,
+        "true_speedup_retention_pct": 100.0,
+        "hardware_runs_saved_pct": 50.84,
+        "mean_true_hap_delta_of_commits": 0.02099
+      }
+    }
+  },
+  "experiment_4_quant_v8_lifecycle": {
+    "config": {
+      "n_seeds": 20,
+      "n_candidates_per_seed": 300,
+      "oos_days": 252,
+      "runtime_sec": 3.016
+    },
+    "metrics": {
+      "empirical_admission_fdr": 0.0,
+      "true_alpha_discovery_power_pct": 100.0,
+      "backtest_days_saved_pct": 74.21,
+      "addis_zero_wealth_discard_rate_pct": 88.27,
+      "mean_live_decay_retirement_days": 37.66,
+      "healthy_live_factor_survival_pct": 100.0
+    }
+  }
+}

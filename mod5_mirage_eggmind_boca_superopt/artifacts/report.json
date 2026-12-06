@@ -1,0 +1,427 @@
+{
+  "module": "mod5_mirage_eggmind_boca_superopt",
+  "papers_reproduced": [
+    "Mirage: A Multi-Level Superoptimizer for Tensor Programs (Wu et al., OSDI 2025, arXiv:2405.05751)",
+    "EggMind: LLM-Guided Strategy Synthesis for Scalable Equality Saturation (Yin et al., arXiv:2604.17364, 2026)",
+    "BOCA: Efficient Compiler Autotuning via Bayesian Optimization (Chen et al., ICSE 2021)"
+  ],
+  "runtime_environment": {
+    "python": "3.12.13",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "cpp_compiler": "GCC 16.1.0 (MSYS2 UCRT64 C++17 -O3 -mavx2)",
+    "total_benchmark_wall_sec": 126.389
+  },
+  "experiment_1_mirage_fp": {
+    "primes": {
+      "p1": 2147483647,
+      "p2": 2147483629,
+      "schwartz_zippel_deg16_bound": 5.551115174824571e-17
+    },
+    "alpha_5000_dedup": {
+      "library_indexed_count": 1000,
+      "library_index_time_ms": 20.255,
+      "total_candidates": 5000,
+      "injected_clones": 4000,
+      "clones_caught": 4000,
+      "clone_recall_pct": 100.0,
+      "novel_candidates": 950,
+      "false_positives_on_novel": 0,
+      "causal_leak_violations_caught": 50,
+      "backtests_saved": 4050,
+      "cpp17_total_ms_5000_graphs": 172.5522,
+      "cpp17_throughput_graphs_per_sec": 28976.7,
+      "cpp17_vs_python_speedup_x": 95.27,
+      "ebh_threshold_reduction_factor": 5.2632
+    },
+    "ascend_50_tensor_mugraphs": {
+      "total_pairs": 50,
+      "valid_reassociated_pairs": 25,
+      "bug_injected_pairs": 25,
+      "cpp17_total_verify_ms": 3.913,
+      "mirage_dual_prime": {
+        "false_positives": 0,
+        "false_negatives": 0,
+        "valid_accepted": 25,
+        "bugs_caught": 25
+      },
+      "fp16_strict_1e_3": {
+        "false_positives": 0,
+        "false_negatives": 21
+      },
+      "fp16_loose_5e_2": {
+        "false_positives": 9,
+        "false_negatives": 8
+      },
+      "bf16_1e_2": {
+        "false_positives": 0,
+        "false_negatives": 25
+      },
+      "max_fp16_drift_on_valid_graphs": 0.75,
+      "min_fp16_diff_on_buggy_graphs": 0.02344
+    }
+  },
+  "experiment_2_eggmind_eqsat": {
+    "synthesized_strategy_name": "EggMind_Phased_Motif_Capped",
+    "synthesized_eqsatl_code": "strategy EggMind_Phased_Motif_Capped (motif_cache=true) {\n  phase P1_Canon_And_Fold: rules=[CANON_FOLD] iters=6 eclass_cap=None quota=None;\n  phase P2_Motif_Factor_BoundedAC: rules=[MOTIF_MACRO, ALGEBRAIC_FACTOR, AC_DISTRIBUTE, CANON_FOLD] iters=3 eclass_cap=4 quota=18;\n  phase P3_Domain_Kernel_Fusion: rules=[DOMAIN_FUSION, ALGEBRAIC_FACTOR, CANON_FOLD] iters=6 eclass_cap=8 quota=64;\n}",
+    "strategy_synthesis_leaderboard": [
+      {
+        "strategy_name": "Cand_Unbounded_SinglePhase",
+        "objective": 0.786189,
+        "mean_cost_ratio": 0.536189,
+        "mean_peak_enodes": 2500.0,
+        "mean_elapsed_ms": 138.086
+      },
+      {
+        "strategy_name": "Cand_Phased_NoCap_NoMotif",
+        "objective": 0.970927,
+        "mean_cost_ratio": 0.720827,
+        "mean_peak_enodes": 2501.0,
+        "mean_elapsed_ms": 241.071
+      },
+      {
+        "strategy_name": "Cand_EggMind_TightCap4_Motif",
+        "objective": 0.769941,
+        "mean_cost_ratio": 0.519941,
+        "mean_peak_enodes": 2500.0,
+        "mean_elapsed_ms": 734.769
+      },
+      {
+        "strategy_name": "EggMind_Phased_Motif_Capped",
+        "objective": 0.520255,
+        "mean_cost_ratio": 0.512555,
+        "mean_peak_enodes": 77.0,
+        "mean_elapsed_ms": 7.7
+      }
+    ],
+    "num_multi_root_workloads": 12,
+    "mean_naive_peak_enodes": 2500.0,
+    "mean_eggmind_peak_enodes": 60.5,
+    "overall_peak_enode_reduction_pct": 97.58,
+    "mean_naive_wall_ms": 1191.042,
+    "mean_eggmind_wall_ms": 6.187,
+    "wall_clock_speedup_x": 192.5,
+    "mean_initial_dag_cost": 199.6,
+    "mean_naive_extracted_dag_cost": 99.85,
+    "mean_eggmind_extracted_dag_cost": 99.85,
+    "per_workload_results": [
+      {
+        "domain": "Ascend_HAP_Graph",
+        "workload": "Ascend_Block_MultiRoot_0",
+        "initial_dag_cost": 338.5,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 77,
+        "peak_enode_reduction_pct": 96.92,
+        "naive_ms": 161.527,
+        "eggmind_ms": 7.33,
+        "naive_extracted_cost": 173.5,
+        "eggmind_extracted_cost": 173.5,
+        "eggmind_cost_reduction_vs_init_pct": 48.74,
+        "eggmind_cse_savings_pct": 22.2
+      },
+      {
+        "domain": "Ascend_HAP_Graph",
+        "workload": "Ascend_Block_MultiRoot_1",
+        "initial_dag_cost": 338.5,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 77,
+        "peak_enode_reduction_pct": 96.92,
+        "naive_ms": 162.433,
+        "eggmind_ms": 7.428,
+        "naive_extracted_cost": 173.5,
+        "eggmind_extracted_cost": 173.5,
+        "eggmind_cost_reduction_vs_init_pct": 48.74,
+        "eggmind_cse_savings_pct": 22.2
+      },
+      {
+        "domain": "Ascend_HAP_Graph",
+        "workload": "Ascend_Block_MultiRoot_2",
+        "initial_dag_cost": 338.5,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 77,
+        "peak_enode_reduction_pct": 96.92,
+        "naive_ms": 116.276,
+        "eggmind_ms": 7.527,
+        "naive_extracted_cost": 173.5,
+        "eggmind_extracted_cost": 173.5,
+        "eggmind_cost_reduction_vs_init_pct": 48.74,
+        "eggmind_cse_savings_pct": 22.2
+      },
+      {
+        "domain": "Ascend_HAP_Graph",
+        "workload": "Ascend_Block_MultiRoot_3",
+        "initial_dag_cost": 338.5,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 77,
+        "peak_enode_reduction_pct": 96.92,
+        "naive_ms": 159.39,
+        "eggmind_ms": 7.648,
+        "naive_extracted_cost": 173.5,
+        "eggmind_extracted_cost": 173.5,
+        "eggmind_cost_reduction_vs_init_pct": 48.74,
+        "eggmind_cse_savings_pct": 22.2
+      },
+      {
+        "domain": "Ascend_HAP_Graph",
+        "workload": "Ascend_Block_MultiRoot_4",
+        "initial_dag_cost": 338.5,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 77,
+        "peak_enode_reduction_pct": 96.92,
+        "naive_ms": 164.568,
+        "eggmind_ms": 7.607,
+        "naive_extracted_cost": 173.5,
+        "eggmind_extracted_cost": 173.5,
+        "eggmind_cost_reduction_vs_init_pct": 48.74,
+        "eggmind_cse_savings_pct": 22.2
+      },
+      {
+        "domain": "Ascend_HAP_Graph",
+        "workload": "Ascend_Block_MultiRoot_5",
+        "initial_dag_cost": 338.5,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 77,
+        "peak_enode_reduction_pct": 96.92,
+        "naive_ms": 174.395,
+        "eggmind_ms": 7.671,
+        "naive_extracted_cost": 173.5,
+        "eggmind_extracted_cost": 173.5,
+        "eggmind_cost_reduction_vs_init_pct": 48.74,
+        "eggmind_cse_savings_pct": 22.2
+      },
+      {
+        "domain": "Quant_PCQ_IR_DAG",
+        "workload": "Quant_PCQ_MultiRoot_0",
+        "initial_dag_cost": 60.7,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 44,
+        "peak_enode_reduction_pct": 98.24,
+        "naive_ms": 2339.477,
+        "eggmind_ms": 4.886,
+        "naive_extracted_cost": 26.2,
+        "eggmind_extracted_cost": 26.2,
+        "eggmind_cost_reduction_vs_init_pct": 56.84,
+        "eggmind_cse_savings_pct": 18.12
+      },
+      {
+        "domain": "Quant_PCQ_IR_DAG",
+        "workload": "Quant_PCQ_MultiRoot_1",
+        "initial_dag_cost": 60.7,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 44,
+        "peak_enode_reduction_pct": 98.24,
+        "naive_ms": 2189.566,
+        "eggmind_ms": 4.832,
+        "naive_extracted_cost": 26.2,
+        "eggmind_extracted_cost": 26.2,
+        "eggmind_cost_reduction_vs_init_pct": 56.84,
+        "eggmind_cse_savings_pct": 18.12
+      },
+      {
+        "domain": "Quant_PCQ_IR_DAG",
+        "workload": "Quant_PCQ_MultiRoot_2",
+        "initial_dag_cost": 60.7,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 44,
+        "peak_enode_reduction_pct": 98.24,
+        "naive_ms": 2283.886,
+        "eggmind_ms": 4.821,
+        "naive_extracted_cost": 26.2,
+        "eggmind_extracted_cost": 26.2,
+        "eggmind_cost_reduction_vs_init_pct": 56.84,
+        "eggmind_cse_savings_pct": 18.12
+      },
+      {
+        "domain": "Quant_PCQ_IR_DAG",
+        "workload": "Quant_PCQ_MultiRoot_3",
+        "initial_dag_cost": 60.7,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 44,
+        "peak_enode_reduction_pct": 98.24,
+        "naive_ms": 2091.334,
+        "eggmind_ms": 4.589,
+        "naive_extracted_cost": 26.2,
+        "eggmind_extracted_cost": 26.2,
+        "eggmind_cost_reduction_vs_init_pct": 56.84,
+        "eggmind_cse_savings_pct": 18.12
+      },
+      {
+        "domain": "Quant_PCQ_IR_DAG",
+        "workload": "Quant_PCQ_MultiRoot_4",
+        "initial_dag_cost": 60.7,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 44,
+        "peak_enode_reduction_pct": 98.24,
+        "naive_ms": 2226.561,
+        "eggmind_ms": 4.81,
+        "naive_extracted_cost": 26.2,
+        "eggmind_extracted_cost": 26.2,
+        "eggmind_cost_reduction_vs_init_pct": 56.84,
+        "eggmind_cse_savings_pct": 18.12
+      },
+      {
+        "domain": "Quant_PCQ_IR_DAG",
+        "workload": "Quant_PCQ_MultiRoot_5",
+        "initial_dag_cost": 60.7,
+        "naive_peak_enodes": 2500,
+        "eggmind_peak_enodes": 44,
+        "peak_enode_reduction_pct": 98.24,
+        "naive_ms": 2223.096,
+        "eggmind_ms": 5.097,
+        "naive_extracted_cost": 26.2,
+        "eggmind_extracted_cost": 26.2,
+        "eggmind_cost_reduction_vs_init_pct": 56.84,
+        "eggmind_cse_savings_pct": 18.12
+      }
+    ]
+  },
+  "experiment_3_boca_120_switches": {
+    "num_switches": 120,
+    "graph_fusion_switches": 72,
+    "ub_fusion_switches": 48,
+    "num_seeds": 20,
+    "budget_trials": 60,
+    "hw_roofline_ms": 3.0,
+    "all_off_eager_latency_ms": 24.0,
+    "approx_oracle_latency_ms": 5.5781,
+    "approx_oracle_hap_score": 0.9709,
+    "methods": {
+      "Default_ALL_on": {
+        "mean_latency_ms": 88.928,
+        "std_latency_ms": 0.0,
+        "mean_hap_score": 0.5,
+        "mean_speedup_vs_all_on": 1.0,
+        "mean_wall_ms": 0.0
+      },
+      "Random_Search": {
+        "mean_latency_ms": 16.939,
+        "std_latency_ms": 1.7242,
+        "median_latency_ms": 16.9995,
+        "min_latency_ms": 14.2369,
+        "max_latency_ms": 19.646,
+        "mean_hap_score": 0.8607,
+        "std_hap_score": 0.0148,
+        "mean_speedup_vs_all_on": 5.3049,
+        "mean_wall_ms": 1.71,
+        "convergence_trajectory_ms": {
+          "trial_1": 88.928,
+          "trial_10": 22.8544,
+          "trial_20": 20.8941,
+          "trial_30": 18.853,
+          "trial_45": 17.4868,
+          "trial_60": 16.939
+        }
+      },
+      "Coordinate_Hill_Climbing": {
+        "mean_latency_ms": 30.0177,
+        "std_latency_ms": 12.2678,
+        "median_latency_ms": 29.5112,
+        "min_latency_ms": 13.2668,
+        "max_latency_ms": 55.419,
+        "mean_hap_score": 0.7696,
+        "std_hap_score": 0.082,
+        "mean_speedup_vs_all_on": 3.5673,
+        "mean_wall_ms": 1.42,
+        "convergence_trajectory_ms": {
+          "trial_1": 88.928,
+          "trial_10": 66.1369,
+          "trial_20": 51.4918,
+          "trial_30": 42.835,
+          "trial_45": 38.0122,
+          "trial_60": 30.0177
+        }
+      },
+      "Vanilla_BO_NoDecomposition": {
+        "mean_latency_ms": 14.2414,
+        "std_latency_ms": 2.0703,
+        "median_latency_ms": 14.0943,
+        "min_latency_ms": 9.7574,
+        "max_latency_ms": 18.4369,
+        "mean_hap_score": 0.8847,
+        "std_hap_score": 0.0189,
+        "mean_speedup_vs_all_on": 6.3861,
+        "mean_wall_ms": 2762.98,
+        "convergence_trajectory_ms": {
+          "trial_1": 88.928,
+          "trial_10": 21.6889,
+          "trial_20": 18.4157,
+          "trial_30": 16.1308,
+          "trial_45": 14.5668,
+          "trial_60": 14.2414
+        }
+      },
+      "BOCA_RF_Gini_TopK8": {
+        "mean_latency_ms": 12.1838,
+        "std_latency_ms": 3.2292,
+        "median_latency_ms": 11.4605,
+        "min_latency_ms": 7.5092,
+        "max_latency_ms": 19.7216,
+        "mean_hap_score": 0.9045,
+        "std_hap_score": 0.0301,
+        "mean_speedup_vs_all_on": 7.8064,
+        "mean_wall_ms": 2497.93,
+        "convergence_trajectory_ms": {
+          "trial_1": 88.928,
+          "trial_10": 22.2403,
+          "trial_20": 16.6065,
+          "trial_30": 14.8584,
+          "trial_45": 12.9387,
+          "trial_60": 12.1838
+        }
+      }
+    },
+    "boca_top10_gini_switches": [
+      {
+        "pass_name": "LegacyCastInsertPass",
+        "mean_gini_importance": 0.19192
+      },
+      {
+        "pass_name": "MatmulAllReduceMC2FusionPass",
+        "mean_gini_importance": 0.08463
+      },
+      {
+        "pass_name": "AddRmsNormFusionGraphPass",
+        "mean_gini_importance": 0.07289
+      },
+      {
+        "pass_name": "RotaryPositionEmbeddingFusionPass",
+        "mean_gini_importance": 0.04422
+      },
+      {
+        "pass_name": "FlashAttentionScoreFusionPass",
+        "mean_gini_importance": 0.04417
+      },
+      {
+        "pass_name": "QuantBatchMatmulFusionPass",
+        "mean_gini_importance": 0.03494
+      },
+      {
+        "pass_name": "L0CToUBDirectChannelPass",
+        "mean_gini_importance": 0.03376
+      },
+      {
+        "pass_name": "ForceUnknownShapeFallbackPass",
+        "mean_gini_importance": 0.02512
+      },
+      {
+        "pass_name": "HcomStreamSyncElimPass",
+        "mean_gini_importance": 0.02481
+      },
+      {
+        "pass_name": "SerialHcomGroupInitPass",
+        "mean_gini_importance": 0.02415
+      }
+    ]
+  },
+  "dual_use_adapters": {
+    "ascend_adapter_verified": true,
+    "torchair_optimization_switch_str": "RotaryPositionEmbeddingFusionPass:off;MatmulAllReduceMC2FusionPass:on;LegacyVisionOrRnnGraphFusionPass_24:off;LegacyVisionOrRnnGraphFusionPass_13:off;LegacyVisionOrRnnGraphFusionPass_32:off;LegacyCastInsertPass:off;ConservativeWorkspaceZeroInitPass:on;ForceUnknownShapeFallbackPass:off",
+    "eggmind_cost_reduction_pct": 48.38,
+    "boca_tuned_latency_ms": 10.4403,
+    "boca_tuned_hap_score": 0.9203,
+    "fusion_switch_cfg_sections": [
+      "GraphFusion",
+      "UBFusion"
+    ]
+  }
+}

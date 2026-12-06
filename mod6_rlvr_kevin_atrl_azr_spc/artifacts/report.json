@@ -1,0 +1,317 @@
+{
+  "module": "mod6_rlvr_kevin_atrl_azr_spc",
+  "runtime_environment": {
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "pytorch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "overall_peak_vram_mb": 61.764,
+    "courtesy_vram_limit_mb": 80.0,
+    "total_benchmark_wall_seconds": 142.6,
+    "exp_durations_sec": {
+      "exp1": 129.36,
+      "exp2": 12.75,
+      "exp3": 0.25
+    }
+  },
+  "experiment_1_moe_rlvr_gpu": {
+    "device": "cuda:0",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "peak_vram_mb": 61.81,
+    "vram_budget_mb": 80.0,
+    "moe_config": {
+      "hidden_dim": 48,
+      "n_layers": 2,
+      "num_experts": 8,
+      "top_k": 2,
+      "horizon_turns": 3
+    },
+    "vanilla_grpo": {
+      "mode": "vanilla_grpo",
+      "initial_solve_rate": 0.0312,
+      "final_solve_rate": 0.0625,
+      "initial_wrong_response_len": 9.553,
+      "final_wrong_response_len": 21.779,
+      "wrong_length_drift_tokens": 12.225,
+      "mean_importance_ratio_variance": 0.21192939735677405,
+      "p95_importance_ratio_variance": 0.984889078140258,
+      "max_importance_ratio_spike": 71.12372589111328,
+      "mean_moe_router_flip_rate": 0.0884,
+      "mean_late_turn_context_tokens": 73.02,
+      "solve_rate_curve": [
+        0.0312,
+        0.0,
+        0.0625,
+        0.0625,
+        0.0312,
+        0.0938
+      ],
+      "peak_vram_mb": 61.81
+    },
+    "unified_atrl_drgrpo_gspo": {
+      "mode": "unified_atrl_drgrpo_gspo",
+      "initial_solve_rate": 0.0,
+      "final_solve_rate": 0.25,
+      "initial_wrong_response_len": 10.406,
+      "final_wrong_response_len": 10.398,
+      "wrong_length_drift_tokens": -0.008,
+      "mean_importance_ratio_variance": 0.01849927013769166,
+      "p95_importance_ratio_variance": 0.07676163129508494,
+      "max_importance_ratio_spike": 2.0480849742889404,
+      "mean_moe_router_flip_rate": 0.0937,
+      "mean_late_turn_context_tokens": 18.0,
+      "solve_rate_curve": [
+        0.0,
+        0.25,
+        0.375,
+        0.2812,
+        0.25,
+        0.25
+      ],
+      "peak_vram_mb": 61.764
+    },
+    "comparative_deltas": {
+      "importance_ratio_variance_reduction_x": 11.46,
+      "solve_rate_gain_abs": 0.1875,
+      "wrong_len_bloat_eliminated_tokens": 12.233,
+      "late_turn_context_compression_ratio": 4.06
+    }
+  },
+  "experiment_2_spc_self_play": {
+    "device": "cuda:0",
+    "peak_vram_mb": 61.764,
+    "test_suite_size": 400,
+    "static_shallow_critic": {
+      "subtle_step_localization_acc": 0.0625,
+      "subtle_bug_detection_recall": 0.0625,
+      "ascend_subtle_step_localization_acc": 0.125,
+      "ascend_subtle_recall": 0.125,
+      "quant_subtle_step_localization_acc": 0.0,
+      "quant_subtle_recall": 0.0,
+      "clean_false_positive_rate": 0.0
+    },
+    "spc_rounds": {
+      "round_0_pre_selfplay": {
+        "subtle_step_localization_acc": 0.0,
+        "subtle_bug_detection_recall": 0.0,
+        "ascend_subtle_step_localization_acc": 0.0,
+        "ascend_subtle_recall": 0.0,
+        "quant_subtle_step_localization_acc": 0.0,
+        "quant_subtle_recall": 0.0,
+        "clean_false_positive_rate": 0.0
+      },
+      "round_1": {
+        "subtle_step_localization_acc": 0.5469,
+        "subtle_bug_detection_recall": 0.5469,
+        "ascend_subtle_step_localization_acc": 0.6,
+        "ascend_subtle_recall": 0.6,
+        "quant_subtle_step_localization_acc": 0.4938,
+        "quant_subtle_recall": 0.4938,
+        "clean_false_positive_rate": 0.0
+      },
+      "round_2": {
+        "subtle_step_localization_acc": 0.9938,
+        "subtle_bug_detection_recall": 0.9938,
+        "ascend_subtle_step_localization_acc": 1.0,
+        "ascend_subtle_recall": 1.0,
+        "quant_subtle_step_localization_acc": 0.9875,
+        "quant_subtle_recall": 0.9875,
+        "clean_false_positive_rate": 0.0
+      },
+      "round_3": {
+        "subtle_step_localization_acc": 1.0,
+        "subtle_bug_detection_recall": 1.0,
+        "ascend_subtle_step_localization_acc": 1.0,
+        "ascend_subtle_recall": 1.0,
+        "quant_subtle_step_localization_acc": 1.0,
+        "quant_subtle_recall": 1.0,
+        "clean_false_positive_rate": 0.0
+      }
+    },
+    "spc_self_play_telemetry": [
+      {
+        "round": 1,
+        "injector_mean_evasion_rate_pre_update": 1.0,
+        "harvested_adversarial_traces": 576,
+        "critic_loss": 0.0038,
+        "subtle_step_localization_acc": 0.5469,
+        "subtle_bug_detection_recall": 0.5469,
+        "ascend_subtle_step_localization_acc": 0.6,
+        "ascend_subtle_recall": 0.6,
+        "quant_subtle_step_localization_acc": 0.4938,
+        "quant_subtle_recall": 0.4938,
+        "clean_false_positive_rate": 0.0
+      },
+      {
+        "round": 2,
+        "injector_mean_evasion_rate_pre_update": 0.717,
+        "harvested_adversarial_traces": 413,
+        "critic_loss": 0.0031,
+        "subtle_step_localization_acc": 0.9938,
+        "subtle_bug_detection_recall": 0.9938,
+        "ascend_subtle_step_localization_acc": 1.0,
+        "ascend_subtle_recall": 1.0,
+        "quant_subtle_step_localization_acc": 0.9875,
+        "quant_subtle_recall": 0.9875,
+        "clean_false_positive_rate": 0.0
+      },
+      {
+        "round": 3,
+        "injector_mean_evasion_rate_pre_update": 0.0,
+        "harvested_adversarial_traces": 128,
+        "critic_loss": 0.0024,
+        "subtle_step_localization_acc": 1.0,
+        "subtle_bug_detection_recall": 1.0,
+        "ascend_subtle_step_localization_acc": 1.0,
+        "ascend_subtle_recall": 1.0,
+        "quant_subtle_step_localization_acc": 1.0,
+        "quant_subtle_recall": 1.0,
+        "clean_false_positive_rate": 0.0
+      }
+    ],
+    "comparative_deltas": {
+      "step_localization_acc_gain": 0.9375,
+      "subtle_recall_gain": 0.9375,
+      "ascend_localization_gain": 0.875,
+      "quant_localization_gain": 1.0
+    }
+  },
+  "experiment_3_cm384_mc2_solver": {
+    "model": "DeepSeek-V3-671B-W8A8",
+    "supernode_npus": 384,
+    "slo_ttft_ms": 800.0,
+    "slo_tpot_ms": 25.0,
+    "workloads": {
+      "Prefill_Heavy_16K_256": {
+        "isl": 16384,
+        "osl": 256,
+        "static_manual": {
+          "p_npus": 192,
+          "d_npus": 192,
+          "p_parallel": "WS32_TP8_CP1_EP32",
+          "d_parallel": "WS32_TP4_EP32_KVP4",
+          "mc2": "HCCL_AICPU(C=1)",
+          "ttft_p99_ms": 800.0,
+          "tpot_p99_ms": 16.18,
+          "slo_satisfied": true,
+          "goodput_tok_s_npu": 1534.9,
+          "exposed_comm_ms": 114.953
+        },
+        "exact_cm384_mc2_solver": {
+          "p_npus": 320,
+          "d_npus": 64,
+          "p_parallel": "WS64_TP1_CP8_EP8_OPROJ1==KVP1",
+          "d_parallel": "WS16_TP1_EP16_OPROJ8==KVP8",
+          "p_mc2": "IO_DIE_CCU(C=1)",
+          "d_mc2": "IO_DIE_CCU(C=2)",
+          "ttft_p99_ms": 768.94,
+          "tpot_p99_ms": 19.24,
+          "slo_satisfied": true,
+          "goodput_tok_s_npu": 4574.38,
+          "exposed_comm_ms": 4.8,
+          "bnb_nodes_explored": 59,
+          "bnb_nodes_pruned": 4
+        },
+        "goodput_speedup_x": 2.98,
+        "exposed_comm_reduction_pct": 95.82
+      },
+      "Balanced_4K_1K": {
+        "isl": 4096,
+        "osl": 1024,
+        "static_manual": {
+          "p_npus": 192,
+          "d_npus": 192,
+          "p_parallel": "WS32_TP8_CP1_EP32",
+          "d_parallel": "WS32_TP4_EP32_KVP4",
+          "mc2": "HCCL_AICPU(C=1)",
+          "ttft_p99_ms": 169.05,
+          "tpot_p99_ms": 12.71,
+          "slo_satisfied": true,
+          "goodput_tok_s_npu": 3589.02,
+          "exposed_comm_ms": 32.092
+        },
+        "exact_cm384_mc2_solver": {
+          "p_npus": 128,
+          "d_npus": 256,
+          "p_parallel": "WS64_TP1_CP1_EP8_OPROJ1==KVP1",
+          "d_parallel": "WS16_TP1_EP16_OPROJ8==KVP8",
+          "p_mc2": "IO_DIE_CCU(C=2)",
+          "d_mc2": "IO_DIE_CCU(C=2)",
+          "ttft_p99_ms": 363.62,
+          "tpot_p99_ms": 18.32,
+          "slo_satisfied": true,
+          "goodput_tok_s_npu": 8731.98,
+          "exposed_comm_ms": 4.431,
+          "bnb_nodes_explored": 5,
+          "bnb_nodes_pruned": 11
+        },
+        "goodput_speedup_x": 2.433,
+        "exposed_comm_reduction_pct": 86.19
+      },
+      "Decode_Heavy_1K_4K": {
+        "isl": 1024,
+        "osl": 4096,
+        "static_manual": {
+          "p_npus": 192,
+          "d_npus": 192,
+          "p_parallel": "WS32_TP8_CP1_EP32",
+          "d_parallel": "WS32_TP4_EP32_KVP4",
+          "mc2": "HCCL_AICPU(C=1)",
+          "ttft_p99_ms": 38.69,
+          "tpot_p99_ms": 12.26,
+          "slo_satisfied": true,
+          "goodput_tok_s_npu": 1223.79,
+          "exposed_comm_ms": 11.377
+        },
+        "exact_cm384_mc2_solver": {
+          "p_npus": 16,
+          "d_npus": 368,
+          "p_parallel": "WS16_TP1_CP1_EP8_OPROJ2==KVP2",
+          "d_parallel": "WS16_TP1_EP16_OPROJ8==KVP8",
+          "p_mc2": "IO_DIE_CCU(C=2)",
+          "d_mc2": "IO_DIE_CCU(C=2)",
+          "ttft_p99_ms": 50.66,
+          "tpot_p99_ms": 18.2,
+          "slo_satisfied": true,
+          "goodput_tok_s_npu": 3158.52,
+          "exposed_comm_ms": 4.101,
+          "bnb_nodes_explored": 96,
+          "bnb_nodes_pruned": 3
+        },
+        "goodput_speedup_x": 2.581,
+        "exposed_comm_reduction_pct": 63.95
+      }
+    },
+    "summary": {
+      "geomean_goodput_speedup_x": 2.655,
+      "mean_exposed_comm_reduction_pct": 81.99
+    }
+  },
+  "experiment_3b_trace_dag_credit": {
+    "total_traces": 120,
+    "trace_optoprime_attribution_acc": 1.0,
+    "terminal_symptom_baseline_acc": 0.3333,
+    "dead_branch_pruning_rate": 1.0
+  },
+  "dual_use_adapter_checks": {
+    "ascend_cann_hap_sample": {
+      "hap": 0.930233,
+      "operator_score": 96.5116
+    },
+    "ascend_mindie_manifest_verified_slo": {
+      "ttft_p99_ms": 363.62,
+      "tpot_p99_ms": 18.32,
+      "goodput_tokens_per_s_per_npu": 8731.98,
+      "slo_satisfied": true
+    },
+    "quant_v8_strong_alpha_terminal_e_wealth": 36841.3539,
+    "quant_v8_closed_loop_audit": {
+      "ticket_id": "GAP-V8-042",
+      "pit_gate_pass": true,
+      "spc_flagged_step": null,
+      "terminal_e_wealth": 36841.3539,
+      "admitted_to_v8_library": true,
+      "trace_repair_prescription": null
+    }
+  }
+}

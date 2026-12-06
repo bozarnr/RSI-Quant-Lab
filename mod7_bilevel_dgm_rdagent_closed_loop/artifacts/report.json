@@ -1,0 +1,83 @@
+{
+  "module": "mod7_bilevel_dgm_rdagent_closed_loop",
+  "papers_reproduced": [
+    "LLM-SR: Scientific Equation Discovery via Programming with LLMs (ICLR 2025 Oral)",
+    "LaSR: Learning Symbolic Abstractions for Library-Augmented Discovery (NeurIPS 2024)",
+    "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents (arXiv:2505.22954)",
+    "RRSI: Regularized Recursive Self-Improvement (arXiv:2609.24972)",
+    "RD-Agent(Q): Data-Centric Factor-Model Co-Optimization (NeurIPS 2025, arXiv:2505.15155)",
+    "EVOQUANT: Self-Evolving Verifier-Guided Strategy Optimization (arXiv:2607.12455)"
+  ],
+  "wall_seconds": 5.573,
+  "experiment1_bilevel_llmsr_lasr": {
+    "single_level_median_val_r2_on_true_skeleton": -5.0,
+    "single_level_best_of_30_val_r2": -0.2296,
+    "bilevel_lbfgs_val_r2": 0.912,
+    "bilevel_raw_mdl_score": 0.792,
+    "lasr_macro_compressed_val_r2": 0.9136,
+    "lasr_macro_mdl_score": 0.8596,
+    "induced_macro_name": "C_gen1_gated_sat"
+  },
+  "experiment2_dgm_rrsi_valley_crossing": {
+    "greedy_top1": {
+      "breakthrough_discovery_rate_pct": 0.0,
+      "mean_best_raw_score": 1.2423,
+      "mean_selected_code_loc": 162.8
+    },
+    "dgm_no_rrsi": {
+      "breakthrough_discovery_rate_pct": 35.0,
+      "mean_best_raw_score": 1.6466,
+      "mean_selected_code_loc": 163.8
+    },
+    "dgm_rrsi": {
+      "breakthrough_discovery_rate_pct": 45.0,
+      "mean_best_raw_score": 1.746,
+      "mean_selected_code_loc": 129.8
+    }
+  },
+  "experiment3_rdagent_evoquant_coopt": {
+    "factor_only": {
+      "mean_final_joint_utility": 2.6243,
+      "std_final_joint_utility": 0.0944,
+      "mean_net_gain": 2.0041
+    },
+    "model_only": {
+      "mean_final_joint_utility": 2.6243,
+      "std_final_joint_utility": 0.0944,
+      "mean_net_gain": 2.0041
+    },
+    "round_robin": {
+      "mean_final_joint_utility": 8.2754,
+      "std_final_joint_utility": 0.6291,
+      "mean_net_gain": 7.6552
+    },
+    "rdagent_evoquant": {
+      "mean_final_joint_utility": 12.2636,
+      "std_final_joint_utility": 0.5206,
+      "mean_net_gain": 11.6434
+    }
+  },
+  "experiment4_dual_closed_loops": {
+    "ascend_4timescale_rsi": {
+      "domain": "NPU_Kernel_Autotuning_NextGen",
+      "total_steps": 100,
+      "tau1_bilevel_fits": 100,
+      "tau2_induced_macros": 10,
+      "tau3_dgm_variants_admitted": 6,
+      "tau3_tamper_attempts_blocked": 5,
+      "tau4_coopt_switches": 97,
+      "initial_system_score": 0.71544,
+      "final_system_score": 9.981,
+      "relative_improvement_pct": 1295.08
+    },
+    "quant_v8_orthogonal_discovery": {
+      "initial_basis_dim": 82.0,
+      "post_admission_basis_dim": 83.0,
+      "admitted": 1.0,
+      "single_level_guessed_val_r2": -5.0,
+      "bilevel_lbfgs_val_r2": 0.8059,
+      "oos_orthogonal_residual_ic": 0.9023,
+      "max_abs_dot_with_v7_basis": 4.279888075886529e-17
+    }
+  }
+}
